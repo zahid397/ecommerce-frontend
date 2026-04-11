@@ -3,75 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E-Commerce Frontend</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background: #f5f5f5;
-      text-align: center;
-    }
-    header {
-      background: #ff6600;
-      color: white;
-      padding: 15px;
-    }
-    h1 { margin: 0; }
-    .container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin: 20px;
-    }
-    .product {
-      background: white;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      padding: 15px;
-      margin: 10px;
-      width: 200px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      transition: transform 0.2s;
-    }
-    .product:hover {
-      transform: scale(1.05);
-    }
-    .product img {
-      width: 100%;
-      border-radius: 5px;
-    }
-    .btn {
-      background: #ff6600;
-      color: white;
-      border: none;
-      padding: 8px 15px;
-      margin-top: 10px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    .btn:hover {
-      background: #e65c00;
-    }
-  </style>
+  <title>My E-Commerce Shop</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>My E-Commerce Shop</h1>
+    <h1>🛍️ My E-Commerce Shop</h1>
+    <button id="cartToggle" class="cart-btn">🛒 Cart (<span id="cartCount">0</span>)</button>
   </header>
 
-  <div class="container">
-    <div class="product">
-      <img src="https://via.placeholder.com/200" alt="T-shirt">
-      <h3>T-shirt</h3>
-      <p>Price: 500 BDT</p>
-      <button class="btn">Add to Cart</button>
+  <main>
+    <section class="products">
+      <h2>Products</h2>
+      <div class="product-list" id="productList">
+        <!-- Products will be injected via JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button id="closeCart" class="close-btn">&times;</button>
     </div>
-    <div class="product">
-      <img src="https://via.placeholder.com/200" alt="Shoes">
-      <h3>Shoes</h3>
-      <p>Price: 1200 BDT</p>
-      <button class="btn">Add to Cart</button>
+    <div id="cartItems" class="cart-items">
+      <!-- Cart items dynamically rendered -->
     </div>
-    <div class="product">
-      <img src="https
+    <div class="cart-footer">
+      <div class="cart-total">
+        Total: <span id="cartTotal">0</span> BDT
+      </div>
+      <button id="checkoutBtn" class="checkout-btn">Proceed to Checkout</button>
+      <button id="clearCartBtn" class="clear-btn">Clear Cart</button>
+    </div>
+  </div>
+  <div id="overlay" class="overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
